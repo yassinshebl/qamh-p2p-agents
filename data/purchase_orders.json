@@ -1,0 +1,210 @@
+[
+  {
+    "po_id": "PO-2610-101",
+    "pr_id": "PR-2610-11",
+    "vendor_id": "V-1001",
+    "vendor_name": "Golden Spike Mills",
+    "po_date": "2026-10-20",
+    "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+    "payment_terms_days": 45,
+    "currency": "EGP",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "wheat_flour",
+        "description": "Wheat flour 72% extraction, 25 kg bags",
+        "quantity": 60,
+        "unit": "t",
+        "unit_price_egp": 21800.0,
+        "line_total_egp": 1308000.0
+      }
+    ],
+    "subtotal_egp": 1308000.0,
+    "vat_egp": 183120.0,
+    "total_egp": 1491120.0,
+    "status": "issued",
+    "approved_by": "Sherif Lotfy - Procurement Manager"
+  },
+  {
+    "po_id": "PO-2610-102",
+    "pr_id": "PR-2610-12",
+    "vendor_id": "V-1002",
+    "vendor_name": "Rahma Grain Mills",
+    "po_date": "2026-10-22",
+    "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+    "payment_terms_days": 30,
+    "currency": "EGP",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "wheat_flour",
+        "description": "Wheat flour 72% extraction, 50 kg bags",
+        "quantity": 40,
+        "unit": "t",
+        "unit_price_egp": 22400.0,
+        "line_total_egp": 896000.0
+      }
+    ],
+    "subtotal_egp": 896000.0,
+    "vat_egp": 125440.0,
+    "total_egp": 1021440.0,
+    "status": "issued",
+    "approved_by": "Sherif Lotfy - Procurement Manager"
+  },
+  {
+    "po_id": "PO-2610-103",
+    "pr_id": "PR-2610-13",
+    "vendor_id": "V-1010",
+    "vendor_name": "Alex Seed Oils",
+    "po_date": "2026-10-24",
+    "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+    "payment_terms_days": 30,
+    "currency": "EGP",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "sunflower_oil",
+        "description": "Refined sunflower oil, 1,000 L IBC",
+        "quantity": 4,
+        "unit": "t",
+        "unit_price_egp": 76000.0,
+        "line_total_egp": 304000.0
+      }
+    ],
+    "subtotal_egp": 304000.0,
+    "vat_egp": 42560.0,
+    "total_egp": 346560.0,
+    "status": "issued",
+    "approved_by": "Sherif Lotfy - Procurement Manager"
+  },
+  {
+    "po_id": "PO-2610-104",
+    "pr_id": "PR-2610-14",
+    "vendor_id": "V-1011",
+    "vendor_name": "Obour Carton Industries",
+    "po_date": "2026-10-26",
+    "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+    "payment_terms_days": 45,
+    "currency": "EGP",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "carton",
+        "description": "Outer carton, 12 packs, printed",
+        "quantity": 15000,
+        "unit": "pcs",
+        "unit_price_egp": 12.2,
+        "line_total_egp": 183000.0
+      }
+    ],
+    "subtotal_egp": 183000.0,
+    "vat_egp": 25620.0,
+    "total_egp": 208620.0,
+    "status": "issued",
+    "approved_by": "auto-approved (below threshold)"
+  },
+  {
+    "po_id": "PO-2610-105",
+    "pr_id": "PR-2610-15",
+    "vendor_id": "V-1009",
+    "vendor_name": "Aswan Crystal Sugar Trading",
+    "po_date": "2026-10-27",
+    "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+    "payment_terms_days": 30,
+    "currency": "EGP",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "sugar",
+        "description": "White refined sugar, 50 kg bags",
+        "quantity": 5,
+        "unit": "t",
+        "unit_price_egp": 29500.0,
+        "line_total_egp": 147500.0
+      }
+    ],
+    "subtotal_egp": 147500.0,
+    "vat_egp": 20650.0,
+    "total_egp": 168150.0,
+    "status": "issued",
+    "approved_by": "auto-approved (below threshold)"
+  },
+  {
+    "po_id": "PO-2610-106",
+    "pr_id": "PR-2610-16",
+    "vendor_id": "V-1007",
+    "vendor_name": "PolyNile Packaging",
+    "po_date": "2026-10-28",
+    "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+    "payment_terms_days": 45,
+    "currency": "EGP",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "bopp_film",
+        "description": "BOPP film 20 micron, printed, Marie biscuit wrapper",
+        "quantity": 1.5,
+        "unit": "t",
+        "unit_price_egp": 121500.0,
+        "line_total_egp": 182250.0
+      }
+    ],
+    "subtotal_egp": 182250.0,
+    "vat_egp": 25515.0,
+    "total_egp": 207765.0,
+    "status": "issued",
+    "approved_by": "auto-approved (below threshold)"
+  },
+  {
+    "po_id": "PO-2610-107",
+    "pr_id": "PR-2610-17",
+    "vendor_id": "V-1012",
+    "vendor_name": "Fayoum Yeast Co.",
+    "po_date": "2026-10-29",
+    "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+    "payment_terms_days": 30,
+    "currency": "EGP",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "yeast",
+        "description": "Instant dry yeast, 10 kg cartons",
+        "quantity": 800,
+        "unit": "kg",
+        "unit_price_egp": 95.0,
+        "line_total_egp": 76000.0
+      }
+    ],
+    "subtotal_egp": 76000.0,
+    "vat_egp": 10640.0,
+    "total_egp": 86640.0,
+    "status": "issued",
+    "approved_by": "auto-approved (below threshold)"
+  },
+  {
+    "po_id": "PO-2610-108",
+    "pr_id": "PR-2610-18",
+    "vendor_id": "V-1001",
+    "vendor_name": "Golden Spike Mills",
+    "po_date": "2026-10-30",
+    "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+    "payment_terms_days": 45,
+    "currency": "EGP",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "wheat_flour",
+        "description": "Wheat flour 72% extraction, 25 kg bags",
+        "quantity": 80,
+        "unit": "t",
+        "unit_price_egp": 21800.0,
+        "line_total_egp": 1744000.0
+      }
+    ],
+    "subtotal_egp": 1744000.0,
+    "vat_egp": 244160.0,
+    "total_egp": 1988160.0,
+    "status": "issued",
+    "approved_by": "Sherif Lotfy - Procurement Manager"
+  }
+]

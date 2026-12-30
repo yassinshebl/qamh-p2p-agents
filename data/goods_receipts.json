@@ -1,0 +1,121 @@
+[
+  {
+    "gr_id": "GR-26-5001",
+    "po_id": "PO-2610-101",
+    "received_date": "2026-11-03",
+    "warehouse": "10th of Ramadan - Raw Materials Store",
+    "received_by": "Sayed Abdel-Rahman - Store Keeper",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "wheat_flour",
+        "quantity_received": 60,
+        "quantity_rejected": 0,
+        "unit": "t"
+      }
+    ],
+    "remarks": "Full delivery, 3 trucks."
+  },
+  {
+    "gr_id": "GR-26-5002",
+    "po_id": "PO-2610-102",
+    "received_date": "2026-11-04",
+    "warehouse": "10th of Ramadan - Raw Materials Store",
+    "received_by": "Sayed Abdel-Rahman - Store Keeper",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "wheat_flour",
+        "quantity_received": 38,
+        "quantity_rejected": 0,
+        "unit": "t"
+      }
+    ],
+    "remarks": "Supplier delivery note says 40 t; 38 t counted on the weighbridge."
+  },
+  {
+    "gr_id": "GR-26-5003",
+    "po_id": "PO-2610-103",
+    "received_date": "2026-11-05",
+    "warehouse": "10th of Ramadan - Raw Materials Store",
+    "received_by": "Sayed Abdel-Rahman - Store Keeper",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "sunflower_oil",
+        "quantity_received": 4,
+        "quantity_rejected": 0,
+        "unit": "t"
+      }
+    ],
+    "remarks": "4 IBC tanks, seals intact."
+  },
+  {
+    "gr_id": "GR-26-5004",
+    "po_id": "PO-2610-105",
+    "received_date": "2026-11-06",
+    "warehouse": "10th of Ramadan - Raw Materials Store",
+    "received_by": "Sayed Abdel-Rahman - Store Keeper",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "sugar",
+        "quantity_received": 5,
+        "quantity_rejected": 0,
+        "unit": "t"
+      }
+    ],
+    "remarks": "100 bags of 50 kg."
+  },
+  {
+    "gr_id": "GR-26-5005",
+    "po_id": "PO-2610-106",
+    "received_date": "2026-11-06",
+    "warehouse": "10th of Ramadan - Raw Materials Store",
+    "received_by": "Sayed Abdel-Rahman - Store Keeper",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "bopp_film",
+        "quantity_received": 1.5,
+        "quantity_rejected": 0,
+        "unit": "t"
+      }
+    ],
+    "remarks": "12 reels."
+  },
+  {
+    "gr_id": "GR-26-5006",
+    "po_id": "PO-2610-107",
+    "received_date": "2026-11-07",
+    "warehouse": "10th of Ramadan - Raw Materials Store",
+    "received_by": "Sayed Abdel-Rahman - Store Keeper",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "yeast",
+        "quantity_received": 800,
+        "quantity_rejected": 0,
+        "unit": "kg"
+      }
+    ],
+    "remarks": "80 cartons of 10 kg."
+  },
+  {
+    "gr_id": "GR-26-5007",
+    "po_id": "PO-2610-108",
+    "received_date": "2026-11-09",
+    "warehouse": "10th of Ramadan - Raw Materials Store",
+    "received_by": "Sayed Abdel-Rahman - Store Keeper",
+    "lines": [
+      {
+        "line_no": 1,
+        "material": "wheat_flour",
+        "quantity_received": 50,
+        "quantity_rejected": 0,
+        "unit": "t"
+      }
+    ],
+    "remarks": "Delivery 1 of 2. Remaining 30 t expected in December."
+  }
+]

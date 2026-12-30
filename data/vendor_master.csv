@@ -1,0 +1,15 @@
+vendor_id,vendor_name,material,city,governorate,status,status_reason,tax_registration_no,bank_name,iban,payment_terms_days,contact_name,contact_email
+V-1001,Golden Spike Mills,wheat_flour,Sadat City,Menoufia,approved,,682-838-052,Nile Commercial Bank,EG530907648479845178792200596,45,Mostafa El-Sherif,mostafa@golden-spike.example
+V-1002,Rahma Grain Mills,wheat_flour,Tanta,Gharbia,approved,,969-123-307,Delta Trust Bank,EG460911530612533449100692989,30,Hassan Rahma,hassan@rahma-grain.example
+V-1003,Nour El-Sabah Milling,wheat_flour,Borg El Arab,Alexandria,on_hold,FSSC 22000 certificate expired 2026-03-31; waiting for copy of new certificate (call note 2026-11-04),695-987-654,Nile Commercial Bank,EG750907716909051229852526103,60,Dina Morsy,dina@nour-el-sabah.example
+V-1004,Sinai Crest Flour Co.,wheat_flour,Ismailia,Ismailia,approved,,411-107-608,Cairo Union Bank,EG400915522051627445952007432,30,Waleed Ismail,waleed@sinai-crest.example
+V-1005,Badr Stone Mills,wheat_flour,Badr City,Cairo,approved,,821-908-848,Cairo Union Bank,EG580915934093917854925704069,15,Samy Badr,samy@badr-stone.example
+V-1006,Kheir Agro Trading,wheat_flour,Nasr City,Cairo,blocked,Not a miller; re-bags flour from another mill; certificate of another company (audit 2026-08-18),507-022-269,Delta Trust Bank,EG340911069692108390786935382,30,Adel Kheir,adel@kheir-agro.example
+V-1007,PolyNile Packaging,bopp_film,10th of Ramadan City,Sharqia,approved,,667-526-558,Nile Commercial Bank,EG440907326765631055807306392,45,Rana Youssef,rana@polynile-packaging.example
+V-1008,Sadat Flex Films,bopp_film,Sadat City,Menoufia,approved,,835-677-023,Delta Trust Bank,EG860911712563621987471696783,30,Ashraf Kamal,ashraf@sadat-flex.example
+V-1009,Aswan Crystal Sugar Trading,sugar,Maadi,Cairo,approved,,594-057-667,Cairo Union Bank,EG620915004186765161830905937,30,Khaled Hamdy,khaled@aswan-crystal.example
+V-1010,Alex Seed Oils,sunflower_oil,Amreya,Alexandria,approved,,752-938-051,Nile Commercial Bank,EG810907933730872424443823808,30,Marwa Saad,marwa@alex-seed.example
+V-1011,Obour Carton Industries,carton,Obour City,Qalyubia,approved,,500-292-830,Delta Trust Bank,EG470911282968829066800242136,45,Tamer Fouad,tamer@obour-carton.example
+V-1012,Fayoum Yeast Co.,yeast,Kom Oshim,Fayoum,approved,,247-017-147,Cairo Union Bank,EG860915291422825394977707981,30,Heba Ramadan,heba@fayoum-yeast.example
+V-1013,Delta Print Labels,label,Mansoura,Dakahlia,approved,,440-937-675,Nile Commercial Bank,EG640907408800649080129404410,30,Sherif Nassar,sherif@delta-print.example
+V-1014,Siwa Salt Works,salt,Siwa,Matrouh,approved,,237-798-942,Cairo Union Bank,EG870915730418375891919659265,30,Ibrahim Salem,ibrahim@siwa-salt.example

@@ -1,0 +1,16 @@
+agreement_id,vendor_id,material,description,unit,unit_price_egp,valid_from,valid_to
+PA-2026-01,V-1001,wheat_flour,"Flour 72% extraction, 25 kg bags, delivered",t,21800.00,2026-10-01,2026-12-31
+PA-2026-02,V-1002,wheat_flour,"Flour 72% extraction, 50 kg bags, delivered",t,22400.00,2026-10-10,2026-12-31
+PA-2026-03,V-1003,wheat_flour,"Flour 72% extraction, 25 kg bags, delivered",t,21200.00,2026-09-01,2026-12-31
+PA-2026-04,V-1004,wheat_flour,"Bakers' flour 72% extraction, 25 kg bags, delivered",t,21950.00,2026-10-01,2026-12-31
+PA-2026-05,V-1005,wheat_flour,"Stone-ground flour 72% extraction, 25 kg bags, delivered",t,26500.00,2026-09-01,2027-02-28
+PA-2026-06,V-1006,wheat_flour,"Kheir Gold flour 72% extraction, 50 kg bags, delivered",t,20400.00,2026-06-01,2026-11-30
+PA-2026-07,V-1007,bopp_film,"BOPP film 20 micron, printed, delivered",t,121500.00,2026-10-01,2026-12-31
+PA-2026-08,V-1008,bopp_film,"BOPP film 20 micron, printed, delivered",t,116000.00,2026-08-01,2027-01-31
+PA-2026-09,V-1009,sugar,"White refined sugar, 50 kg bags, delivered",t,29500.00,2026-09-01,2026-12-31
+PA-2026-10,V-1010,sunflower_oil,"Refined sunflower oil, 1,000 L IBC, delivered",t,76000.00,2026-10-01,2026-12-31
+PA-2026-11,V-1011,carton,"Outer carton, 12 packs, printed",pcs,12.20,2026-05-01,2026-10-31
+PA-2026-12,V-1011,carton,"Outer carton, 12 packs, printed",pcs,12.50,2026-11-01,2027-04-30
+PA-2026-13,V-1012,yeast,"Instant dry yeast, 10 kg cartons",kg,95.00,2026-07-01,2026-12-31
+PA-2026-14,V-1013,label,Self-adhesive product labels,pcs,0.35,2026-07-01,2027-06-30
+PA-2026-15,V-1014,salt,"Fine food-grade salt, 25 kg bags",t,4500.00,2026-01-01,2026-12-31
