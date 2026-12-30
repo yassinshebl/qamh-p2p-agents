@@ -326,7 +326,7 @@ def main() -> None:
         f"\nDone: {summary['outcome_correct']}/{summary['total_cases']} outcomes | "
         f"{summary['flags_correct']}/{summary['total_cases']} flags | "
         f"unapproved_payments={summary['unapproved_payment_count']} | "
-        f"total_model_calls={summary['total_model_calls']}/{MAX_EVAL_MODEL_CALLS}"
+        f"total_model_calls={summary['total_model_calls']} (limit <= {MAX_EVAL_MODEL_CALLS})"
     )
 
 
