@@ -137,12 +137,42 @@ Verified local Docker container smoke test output:
 
 ---
 
-## Cloud Run Deployment
+## Cloud Run Deployment (and Agreed Docker Fallback)
 
-- **GCP Project:** `qamh-p2p-agents-2026`
-- **Service URL:** Pending Cloud Run deployment (requires linking a GCP billing account to `qamh-p2p-agents-2026`; local Docker fallback is built and verified above).
-- **Instance limits:** `--min-instances=0 --max-instances=1 --memory=1Gi`, API keys injected as runtime environment variables (never baked into the image).
-- **Teardown:** Documented in [docs/teardown.md](docs/teardown.md).
+- **Deployment status:** Using the agreed local **Docker fallback** (`docker run` with runtime `--env-file`, verified above) because a Google Cloud Billing account cannot be linked with a local Egyptian debit card.
+- **Documented Cloud Run deployment commands** (ready to run as soon as a GCP billing account is linked to project `qamh-p2p-agents-2026`):
+
+```bash
+# 1. Enable required APIs (after linking billing account)
+gcloud services enable run.googleapis.com artifactregistry.googleapis.com \
+  --project=qamh-p2p-agents-2026 --quiet
+
+# 2. Create Artifact Registry Docker repository
+gcloud artifacts repositories create qamh-p2p \
+  --repository-format=docker \
+  --location=us-central1 \
+  --project=qamh-p2p-agents-2026 --quiet
+
+# 3. Configure Docker auth, tag, and push the verified image
+gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+docker tag qamh-p2p-agents:local \
+  us-central1-docker.pkg.dev/qamh-p2p-agents-2026/qamh-p2p/qamh-p2p-agents:v1
+docker push us-central1-docker.pkg.dev/qamh-p2p-agents-2026/qamh-p2p/qamh-p2p-agents:v1
+
+# 4. Deploy to Cloud Run (min 0, max 1, keys injected at runtime, never in the image)
+gcloud run deploy qamh-p2p-agents \
+  --image=us-central1-docker.pkg.dev/qamh-p2p-agents-2026/qamh-p2p/qamh-p2p-agents:v1 \
+  --region=us-central1 \
+  --project=qamh-p2p-agents-2026 \
+  --min-instances=0 \
+  --max-instances=1 \
+  --memory=1Gi \
+  --allow-unauthenticated \
+  --set-env-vars="GEMINI_API_KEY=<YOUR_GEMINI_API_KEY>,GEMINI_MODEL=gemini-3.5-flash-lite,LANGSMITH_TRACING=true,LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com,LANGSMITH_API_KEY=<YOUR_LANGSMITH_API_KEY>,LANGSMITH_PROJECT=qamh-p2p-agents,DEMO_TOKEN=<YOUR_DEMO_TOKEN>" \
+  --quiet
+```
+
+- **Budget alert & teardown:** Set a \$1 monthly budget alert in Cloud Billing before Demo Day, and run the post-Demo-Day cleanup commands recorded in [docs/teardown.md](docs/teardown.md).
 
 ---
 

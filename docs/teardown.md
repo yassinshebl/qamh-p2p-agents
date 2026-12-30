@@ -4,10 +4,10 @@
 - **Service name:** `qamh-p2p-agents`
 - **Region:** `us-central1`
 - **Artifact Registry repo:** `qamh-p2p`
-- **Status:** Pending teardown (to be executed within 2 days after Demo Day)
-- **Teardown date:** Pending (to be filled when commands below are run after Demo Day)
+- **Status:** Local Docker fallback active (no Cloud Billing account linked, so no Cloud Run service or Artifact Registry image was created). Commands below are ready to run within 2 days after Demo Day if deployed to a billed project.
+- **Teardown date:** N/A (not deployed to Cloud Run; local container removed after smoke test)
 
-## Commands to Run After Demo Day
+## Commands to Run After Demo Day (When Deployed to Cloud Run)
 
 Delete the Cloud Run service:
 
@@ -41,7 +41,14 @@ gcloud artifacts repositories list \
   --limit=10
 ```
 
+## Local Docker Cleanup Command
+
+To remove the local demo image after Demo Day:
+
+```bash
+docker rmi qamh-p2p-agents:local
+```
+
 ## Notes
 
-- All API keys (`GEMINI_API_KEY`, `LANGSMITH_API_KEY`, `DEMO_TOKEN`) are injected as Cloud Run runtime environment variables and are never baked into the Docker image.
-- After running the commands above on Demo Day + 1, update **Status**, **Teardown date**, and paste the verification command output here, then push the commit to GitHub.
+- All API keys (`GEMINI_API_KEY`, `LANGSMITH_API_KEY`, `DEMO_TOKEN`) are passed only at runtime via `--env-file` (Docker) or `--set-env-vars` / Secret Manager (Cloud Run) and are never baked into the container image or committed to Git.
