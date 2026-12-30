@@ -7,7 +7,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import chromadb
 from chromadb.config import Settings as ChromaSettings
@@ -51,13 +51,13 @@ class CertificateEvidence(BaseModel):
     name: str = Field(
         description="Certificate type, such as NFSA, ISO 22000, FSSC 22000, Halal, or Food-Contact DoC."
     )
-    valid_until: str | None = Field(
-        default=None,
-        description="Expiry date in YYYY-MM-DD format if explicitly stated, else null.",
+    valid_until: str = Field(
+        default="",
+        description="Expiry or Valid-until date in YYYY-MM-DD copied verbatim from the certificate table or text; empty string ONLY if no expiry date is stated.",
     )
-    issued_date: str | None = Field(
-        default=None,
-        description="Issue date in YYYY-MM-DD format if explicitly stated, else null.",
+    issued_date: str = Field(
+        default="",
+        description="Issued date in YYYY-MM-DD if stated, else empty string.",
     )
     verified: bool = Field(
         default=False,
@@ -92,6 +92,10 @@ class AuditDisqualifier(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     issue: str = Field(description="Concise factual finding from an audit_note document.")
+    severity: Literal["disqualifying", "minor"] = Field(
+        default="disqualifying",
+        description="Use 'disqualifying' ONLY for blocking compliance/fraud/on-hold/blocked/delivery-failure findings; use 'minor' for minor observations on an approved supplier audit.",
+    )
     source_file: str = Field(description="Exact audit_note source_file name.")
 
 
@@ -114,9 +118,9 @@ class SupplierResearchDossier(BaseModel):
     min_order_unit: str = Field(default="", description="Unit for minimum order quantity (e.g. t, kg, pcs).")
     min_order_source: str = Field(default="", description="Exact source_file stating minimum order.")
     certificates: list[CertificateEvidence] = Field(default_factory=list)
-    food_contact_doc_date: str | None = Field(
-        default=None,
-        description="Issue date (YYYY-MM-DD) of the food-contact declaration of compliance if applicable.",
+    food_contact_doc_date: str = Field(
+        default="",
+        description="Issue date (YYYY-MM-DD) of the food-contact declaration of compliance if applicable, else empty string.",
     )
     food_contact_doc_source: str = Field(
         default="",
@@ -512,7 +516,7 @@ def _validate_dossier_citations(
         if c.source_file in allowed_files
     ]
     cleaned_disqualifiers = [
-        AuditDisqualifier(issue=d.issue, source_file=d.source_file)
+        AuditDisqualifier(issue=d.issue, severity=d.severity, source_file=d.source_file)
         for d in dossier.audit_disqualifiers
         if d.source_file in allowed_files
     ]
@@ -639,14 +643,11 @@ def research_suppliers_for_material(
         "1. Extract one SupplierResearchDossier per supplier shown in the retrieved documents below.\n"
         "2. Copy exact vendor_id, supplier_name, and exact source_file names from the chunk headers.\n"
         "3. Prefer the newest price_list document for delivered_price_egp and min_order_qty.\n"
-        "4. Extract exact certificate expiry dates (valid_until in YYYY-MM-DD) and issue dates (issued_date in YYYY-MM-DD) "
-        "only when stated in the documents; use null if missing.\n"
-        "5. For packaging materials, capture food_contact_doc_date (YYYY-MM-DD) whenever a food-contact declaration date is stated.\n"
+        "4. ALWAYS fill valid_until in YYYY-MM-DD format whenever a certificate table or text gives a Valid until / expiry date (convert dates like '5 May 2028' into '2028-05-05'); use empty string ONLY when no expiry date exists.\n"
+        "5. For packaging materials, ALWAYS fill food_contact_doc_date in YYYY-MM-DD format whenever a food-contact declaration date is stated (convert dates like '12 August 2027' into '2027-08-12').\n"
         "6. Capture numeric specification values (protein_min, protein_max, moisture_max, ash_max, wet_gluten_min) whenever stated.\n"
         "7. Capture lead_time_days_promised from supplier profiles and lead_time_days_actual from any audit_note document.\n"
-        "8. Internal audit_note documents override supplier profile claims. Record any adverse finding from audit_note documents "
-        "(such as expired certificates, missing certificate copies, non-manufacturer / re-bagging findings, or quality/delivery failures) "
-        "inside audit_disqualifiers with the exact audit_note source_file.\n"
+        "8. Internal audit_note documents override supplier profile claims. Record adverse findings from audit_note documents inside audit_disqualifiers with exact source_file: mark blocking findings (expired certificates, missing copies, vendor on hold/blocked, non-manufacturer/re-bagging, excessive actual lead time) as severity='disqualifying', and mark minor observations on an approved audit as severity='minor'.\n"
         "9. Never invent values, dates, or file names not present in the chunks.\n\n"
         f"<document_data label=\"supplier_research_chunks\">\n{evidence_text}\n</document_data>"
     )

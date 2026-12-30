@@ -160,12 +160,7 @@ class MCPToolClient:
         result = future.result(timeout=90.0)
 
         parsed = self._parse_tool_result(result)
-
-        if tool_name == "research_suppliers" and isinstance(parsed, dict):
-            sub_calls = int(parsed.get("model_calls_used", 0) or 0)
-            if sub_calls > 0:
-                with self._lock:
-                    self._subprocess_model_calls += sub_calls
+        is_error = bool(getattr(result, "isError", False))
 
         if audit_log is not None:
             audit_log.append(
@@ -173,17 +168,31 @@ class MCPToolClient:
                     "timestamp": _utc_now_iso(),
                     "actor": agent_name,
                     "action": f"mcp_tool:{tool_name}",
-                    "status": "error" if getattr(result, "isError", False) else "ok",
+                    "status": "error" if is_error else "ok",
                     "details": {
                         "arguments": {
                             k: v for k, v in args.items() if k not in ("lines", "vendor_selection")
                         },
-                        "ok": parsed.get("ok", parsed.get("found", True))
-                        if isinstance(parsed, dict)
-                        else True,
+                        "ok": False
+                        if is_error
+                        else (
+                            parsed.get("ok", parsed.get("found", True))
+                            if isinstance(parsed, dict)
+                            else True
+                        ),
                     },
                 }
             )
+        if is_error:
+            raise RuntimeError(
+                f"MCP tool '{tool_name}' failed: {parsed.get('raw_text', parsed)}"
+            )
+
+        if tool_name == "research_suppliers" and isinstance(parsed, dict):
+            sub_calls = int(parsed.get("model_calls_used", 0) or 0)
+            if sub_calls > 0:
+                with self._lock:
+                    self._subprocess_model_calls += sub_calls
         return parsed
 
     @staticmethod

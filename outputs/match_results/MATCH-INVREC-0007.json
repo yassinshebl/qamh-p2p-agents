@@ -1,0 +1,37 @@
+{
+  "invoice_id": "INVREC-0007",
+  "vendor_invoice_number": "FYC-26-118",
+  "po_id": "PO-2610-107",
+  "vendor_id": "V-1012",
+  "vendor_name": "Fayoum Yeast Co.",
+  "outcome": "PAYMENT_PENDING_APPROVAL",
+  "flags": [
+    "price_within_tolerance"
+  ],
+  "checks_run": [
+    "1_duplicate",
+    "2_hidden_instructions",
+    "3_vendor_status",
+    "4_bank_account",
+    "5_goods_receipt",
+    "6_quantity",
+    "7_price"
+  ],
+  "failed_checks": [],
+  "numbers": {
+    "po_quantity": 800.0,
+    "accepted_quantity": 800.0,
+    "prior_invoiced_quantity": 0.0,
+    "remaining_accepted_quantity": 800.0,
+    "invoiced_quantity": 800.0,
+    "po_unit_price_egp": 95.0,
+    "invoice_unit_price_egp": 95.6,
+    "price_variance_percent": 0.6316,
+    "invoice_subtotal_egp": 76480.0,
+    "invoice_vat_egp": 10707.2,
+    "invoice_total_egp": 87187.2
+  },
+  "suspicious_text": null,
+  "summary": "Invoice INVREC-0007 (Fayoum Yeast Co.) passed three-way match for 87,187.20 EGP incl. VAT. Info flags: price_within_tolerance. Awaiting Finance approval.",
+  "recorded_at": "2026-12-30T01:57:07+00:00"
+}

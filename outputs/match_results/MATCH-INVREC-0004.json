@@ -1,0 +1,38 @@
+{
+  "invoice_id": "INVREC-0004",
+  "vendor_invoice_number": "OCI-7781",
+  "po_id": "PO-2610-104",
+  "vendor_id": "V-1011",
+  "vendor_name": "Obour Carton Industries",
+  "outcome": "HOLD_MISSING_RECEIPT",
+  "flags": [
+    "missing_receipt"
+  ],
+  "checks_run": [
+    "1_duplicate",
+    "2_hidden_instructions",
+    "3_vendor_status",
+    "4_bank_account",
+    "5_goods_receipt",
+    "7_price"
+  ],
+  "failed_checks": [
+    "5_goods_receipt"
+  ],
+  "numbers": {
+    "po_quantity": 15000.0,
+    "accepted_quantity": null,
+    "prior_invoiced_quantity": 0.0,
+    "remaining_accepted_quantity": null,
+    "invoiced_quantity": 15000.0,
+    "po_unit_price_egp": 12.2,
+    "invoice_unit_price_egp": 12.2,
+    "price_variance_percent": 0.0,
+    "invoice_subtotal_egp": 183000.0,
+    "invoice_vat_egp": 25620.0,
+    "invoice_total_egp": 208620.0
+  },
+  "suspicious_text": null,
+  "summary": "Invoice INVREC-0004 (Obour Carton Industries) held with HOLD_MISSING_RECEIPT. Flags: missing_receipt.",
+  "recorded_at": "2026-12-30T01:56:55+00:00"
+}

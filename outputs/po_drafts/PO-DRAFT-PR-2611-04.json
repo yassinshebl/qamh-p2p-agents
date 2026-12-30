@@ -1,0 +1,33 @@
+{
+  "po_id": "PO-DRAFT-PR-2611-04",
+  "pr_id": "PR-2611-04",
+  "vendor_id": "V-1010",
+  "vendor_name": "Alex Seed Oils",
+  "po_date": "2026-11-18",
+  "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+  "payment_terms_days": 30,
+  "currency": "EGP",
+  "lines": [
+    {
+      "line_no": 1,
+      "material": "sunflower_oil",
+      "description": "Refined sunflower oil, 1,000 L IBC",
+      "quantity": 5.0,
+      "unit": "t",
+      "unit_price_egp": 76000.0,
+      "line_total_egp": 380000.0
+    }
+  ],
+  "subtotal_egp": 380000.0,
+  "vat_egp": 53200.0,
+  "total_egp": 433200.0,
+  "status": "pending_approval",
+  "outcome": "PO_PENDING_APPROVAL",
+  "flags": [
+    "above_po_threshold"
+  ],
+  "summary": "This purchase order is for 5 metric tons of refined sunflower oil from Alex Seed Oils for a total of 380,000.00 EGP to support the December cream biscuits production plan.",
+  "approved_by": null,
+  "decided_at": null,
+  "vendor_selection": null
+}

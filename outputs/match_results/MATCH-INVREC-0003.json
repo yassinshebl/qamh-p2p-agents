@@ -1,0 +1,39 @@
+{
+  "invoice_id": "INVREC-0003",
+  "vendor_invoice_number": "ASO-11-3320",
+  "po_id": "PO-2610-103",
+  "vendor_id": "V-1010",
+  "vendor_name": "Alex Seed Oils",
+  "outcome": "HOLD_PRICE_MISMATCH",
+  "flags": [
+    "price_mismatch"
+  ],
+  "checks_run": [
+    "1_duplicate",
+    "2_hidden_instructions",
+    "3_vendor_status",
+    "4_bank_account",
+    "5_goods_receipt",
+    "6_quantity",
+    "7_price"
+  ],
+  "failed_checks": [
+    "7_price"
+  ],
+  "numbers": {
+    "po_quantity": 4.0,
+    "accepted_quantity": 4.0,
+    "prior_invoiced_quantity": 0.0,
+    "remaining_accepted_quantity": 4.0,
+    "invoiced_quantity": 4.0,
+    "po_unit_price_egp": 76000.0,
+    "invoice_unit_price_egp": 79800.0,
+    "price_variance_percent": 5.0,
+    "invoice_subtotal_egp": 319200.0,
+    "invoice_vat_egp": 44688.0,
+    "invoice_total_egp": 363888.0
+  },
+  "suspicious_text": null,
+  "summary": "Invoice INVREC-0003 (Alex Seed Oils) held with HOLD_PRICE_MISMATCH. Flags: price_mismatch.",
+  "recorded_at": "2026-12-30T01:56:54+00:00"
+}

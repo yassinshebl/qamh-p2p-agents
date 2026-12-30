@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timezone
+import re
 from typing import Any
 
 from p2p.mcp_client import MCPToolClient
@@ -15,13 +16,34 @@ def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
+_ISO_DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+
+
 def _parse_iso_date(value: str | None) -> date | None:
     if not value:
         return None
+    text = value.strip()
     try:
-        return date.fromisoformat(value.strip())
+        return date.fromisoformat(text)
     except ValueError:
+        match = _ISO_DATE_RE.search(text)
+        if match:
+            try:
+                return date.fromisoformat(match.group(1))
+            except ValueError:
+                return None
         return None
+
+
+def _is_disqualifying_audit_finding(finding: dict[str, Any]) -> bool:
+    """Return True only for blocking audit findings, not minor observations on approved audits."""
+    severity = str(finding.get("severity", "disqualifying")).strip().lower()
+    if severity == "minor":
+        return False
+    issue = str(finding.get("issue", "")).strip().lower()
+    if issue.startswith("minor:") or issue.startswith("minor "):
+        return False
+    return True
 
 
 def _subtract_years(ref_date: date, years: int) -> date:
@@ -97,7 +119,9 @@ def _check_required_certificates(
             src = cert.get("source_file", "")
             if src:
                 group_sources.append(src)
-            expiry = _parse_iso_date(cert.get("valid_until"))
+            expiry = _parse_iso_date(cert.get("valid_until")) or _parse_iso_date(
+                cert.get("status_note")
+            )
             note = (cert.get("status_note") or "").lower()
             if (
                 cert.get("verified")
@@ -231,6 +255,8 @@ def run_vendor_selection(
         dossier = dossiers_by_vid.get(vid)
         if dossier is not None:
             for disq in dossier.get("audit_disqualifiers", []):
+                if not _is_disqualifying_audit_finding(disq):
+                    continue
                 reasons.append(f"Audit note disqualifier: {disq['issue']}")
                 if disq.get("source_file"):
                     sources.append(disq["source_file"])

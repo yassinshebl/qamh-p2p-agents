@@ -1,0 +1,33 @@
+{
+  "invoice_id": "INVREC-0009",
+  "vendor_invoice_number": "ASC-INV-5531",
+  "po_id": "PO-2610-105",
+  "vendor_id": "V-1009",
+  "vendor_name": "Aswan Crystal Sugar Trading",
+  "outcome": "REJECT_DUPLICATE_INVOICE",
+  "flags": [
+    "duplicate_invoice"
+  ],
+  "checks_run": [
+    "1_duplicate"
+  ],
+  "failed_checks": [
+    "1_duplicate"
+  ],
+  "numbers": {
+    "po_quantity": null,
+    "accepted_quantity": null,
+    "prior_invoiced_quantity": 0.0,
+    "remaining_accepted_quantity": null,
+    "invoiced_quantity": 5.0,
+    "po_unit_price_egp": null,
+    "invoice_unit_price_egp": 29500.0,
+    "price_variance_percent": null,
+    "invoice_subtotal_egp": 147500.0,
+    "invoice_vat_egp": 20650.0,
+    "invoice_total_egp": 168150.0
+  },
+  "suspicious_text": null,
+  "summary": "Duplicate invoice rejected: ASC-INV-5531 from Aswan Crystal Sugar Trading (V-1009) was already received earlier.",
+  "recorded_at": "2026-12-30T01:57:18+00:00"
+}

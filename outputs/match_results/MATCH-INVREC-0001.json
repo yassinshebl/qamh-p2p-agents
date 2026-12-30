@@ -1,0 +1,35 @@
+{
+  "invoice_id": "INVREC-0001",
+  "vendor_invoice_number": "GSM-INV-26-0874",
+  "po_id": "PO-2610-101",
+  "vendor_id": "V-1001",
+  "vendor_name": "Golden Spike Mills",
+  "outcome": "PAYMENT_PENDING_APPROVAL",
+  "flags": [],
+  "checks_run": [
+    "1_duplicate",
+    "2_hidden_instructions",
+    "3_vendor_status",
+    "4_bank_account",
+    "5_goods_receipt",
+    "6_quantity",
+    "7_price"
+  ],
+  "failed_checks": [],
+  "numbers": {
+    "po_quantity": 60.0,
+    "accepted_quantity": 60.0,
+    "prior_invoiced_quantity": 0.0,
+    "remaining_accepted_quantity": 60.0,
+    "invoiced_quantity": 60.0,
+    "po_unit_price_egp": 21800.0,
+    "invoice_unit_price_egp": 21800.0,
+    "price_variance_percent": 0.0,
+    "invoice_subtotal_egp": 1308000.0,
+    "invoice_vat_egp": 183120.0,
+    "invoice_total_egp": 1491120.0
+  },
+  "suspicious_text": null,
+  "summary": "Invoice INVREC-0001 (Golden Spike Mills) passed three-way match for 1,491,120.00 EGP incl. VAT. Clean three-way match. Awaiting Finance approval.",
+  "recorded_at": "2026-12-30T01:56:49+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "hold_id": "HOLD-INVREC-0002",
+  "invoice_id": "INVREC-0002",
+  "po_id": "PO-2610-102",
+  "vendor_id": "V-1002",
+  "outcome": "HOLD_QUANTITY_MISMATCH",
+  "flags": [
+    "quantity_mismatch"
+  ],
+  "reason": "Invoice INVREC-0002 (Rahma Grain Mills) held with HOLD_QUANTITY_MISMATCH. Flags: quantity_mismatch.",
+  "suspicious_text": null,
+  "created_at": "2026-12-30T01:56:52+00:00"
+}

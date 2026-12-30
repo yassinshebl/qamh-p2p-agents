@@ -1,0 +1,120 @@
+{
+  "po_id": "PO-DRAFT-PR-2611-06",
+  "pr_id": "PR-2611-06",
+  "vendor_id": "V-1001",
+  "vendor_name": "Golden Spike Mills",
+  "po_date": "2026-11-19",
+  "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+  "payment_terms_days": 45,
+  "currency": "EGP",
+  "lines": [
+    {
+      "line_no": 1,
+      "material": "wheat_flour",
+      "description": "Wheat flour 72% extraction, 25 kg bags",
+      "quantity": 10.0,
+      "unit": "t",
+      "unit_price_egp": 21800.0,
+      "line_total_egp": 218000.0
+    }
+  ],
+  "subtotal_egp": 218000.0,
+  "vat_egp": 30520.0,
+  "total_egp": 248520.0,
+  "status": "pending_approval",
+  "outcome": "PO_PENDING_APPROVAL",
+  "flags": [
+    "preferred_vendor_on_hold"
+  ],
+  "summary": "Purchase order for 10 metric tons of wheat flour from Golden Spike Mills totaling 218,000.00 EGP for Ramadan cookies trial.",
+  "approved_by": null,
+  "decided_at": null,
+  "vendor_selection": {
+    "material": "wheat_flour",
+    "pr_date": "2026-11-19",
+    "pr_quantity": 10.0,
+    "selected_vendor_id": "V-1001",
+    "selected_vendor_name": "Golden Spike Mills",
+    "selected_unit_price_egp": 21800.0,
+    "selection_reason": "Lowest agreed unit price (21800.00 EGP) among vendors passing all 4 Section 3 rules on 2026-11-19.",
+    "selected_source_files": [
+      "golden-spike_profile_2024-05.md",
+      "golden-spike_certificates_2026-07.md",
+      "golden-spike_audit-note_2026-09.md",
+      "golden-spike_price-list_2026-10.md",
+      "vendor_master.csv",
+      "price_agreements.csv"
+    ],
+    "rejected_vendors": [
+      {
+        "vendor_id": "V-1002",
+        "vendor_name": "Rahma Grain Mills",
+        "reasons": [
+          "PR quantity 10.0 t is below minimum order 15.0 t."
+        ],
+        "source_files": [
+          "rahma_price-list_2026-10.md"
+        ]
+      },
+      {
+        "vendor_id": "V-1003",
+        "vendor_name": "Nour El-Sabah Milling",
+        "reasons": [
+          "Vendor status in vendor_master.csv is 'on_hold'. FSSC 22000 certificate expired 2026-03-31; waiting for copy of new certificate (call note 2026-11-04)",
+          "Audit note disqualifier: FSSC 22000 certificate expired on 31 March 2026 and vendor status set to on hold",
+          "ISO 22000 / FSSC 22000 certificate is expired, missing, or unverified on 2026-11-19.",
+          "PR quantity 10.0 t is below minimum order 30.0 t."
+        ],
+        "source_files": [
+          "nour-el-sabah_audit-note_2026-11.md",
+          "nour-el-sabah_certificates_2023-04.md",
+          "nour-el-sabah_price-list_2026-09.md"
+        ]
+      },
+      {
+        "vendor_id": "V-1004",
+        "vendor_name": "Sinai Crest Flour Co.",
+        "reasons": [
+          "Audit note disqualifier: Missing copies of ISO 22000 or Halal certificates",
+          "Audit note disqualifier: Excessive actual lead time (average 9 days) and deliveries more than 10 days late due to truck shortage",
+          "Missing verified NFSA certificate with expiry date.",
+          "Missing verified ISO 22000 / FSSC 22000 certificate with expiry date.",
+          "Missing verified Halal certificate with expiry date.",
+          "Moisture 14.5% exceeds max 14.0%.",
+          "Lead time 9.0 days exceeds limit of 7 days.",
+          "PR quantity 10.0 t is below minimum order 20.0 t."
+        ],
+        "source_files": [
+          "sinai-crest_audit-note_2026-10.md",
+          "sinai-crest_profile_2026-03.md",
+          "sinai-crest_price-list_2026-10.md"
+        ]
+      },
+      {
+        "vendor_id": "V-1005",
+        "vendor_name": "Badr Stone Mills",
+        "reasons": [
+          "Ash 0.65% exceeds max 0.6%."
+        ],
+        "source_files": [
+          "badr-stone_profile_2026-06.md"
+        ]
+      },
+      {
+        "vendor_id": "V-1006",
+        "vendor_name": "Kheir Agro Trading",
+        "reasons": [
+          "Vendor status in vendor_master.csv is 'blocked'. Not a miller; re-bags flour from another mill; certificate of another company (audit 2026-08-18)",
+          "Audit note disqualifier: Non-manufacturer / re-bagging site found with no milling equipment and ISO certificate in another company's name",
+          "Audit note disqualifier: Vendor blocked",
+          "Missing verified NFSA certificate with expiry date.",
+          "Missing verified ISO 22000 / FSSC 22000 certificate with expiry date.",
+          "Missing verified Halal certificate with expiry date."
+        ],
+        "source_files": [
+          "kheir-agro_audit-note_2026-08.md"
+        ]
+      }
+    ]
+  }
+}

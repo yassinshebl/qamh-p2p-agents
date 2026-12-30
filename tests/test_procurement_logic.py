@@ -266,6 +266,29 @@ def test_vendor_selection_all_cases(mcp_client) -> None:
     assert any("minimum order" in r.lower() for r in v1002_entry["reasons"])
 
 
+def test_minor_audit_observation_does_not_disqualify_and_note_date_fallback() -> None:
+    from datetime import date
+    from p2p.agents.vendor_selection import _check_required_certificates, _is_disqualifying_audit_finding
+
+    assert _is_disqualifying_audit_finding(
+        {"issue": "Minor: log gap closed", "severity": "minor", "source_file": "a.md"}
+    ) is False
+    assert _is_disqualifying_audit_finding(
+        {"issue": "Certificate belongs to another company", "severity": "disqualifying", "source_file": "b.md"}
+    ) is True
+
+    dossier = {
+        "certificates": [
+            {"name": "NFSA", "valid_until": "", "verified": True, "status_note": "Valid until 2028-08-31.", "source_file": "c.md"},
+            {"name": "ISO 22000", "valid_until": "2027-06-17", "verified": True, "status_note": "", "source_file": "c.md"},
+            {"name": "Halal", "valid_until": "2027-01-31", "verified": True, "status_note": "", "source_file": "c.md"},
+        ]
+    }
+    reqs = {"required_certificates": ["nfsa", "iso_22000_or_fssc_22000", "halal"]}
+    failures, _ = _check_required_certificates(dossier, "wheat_flour", date(2026, 11, 16), reqs)
+    assert failures == []
+
+
 def test_po_drafting_threshold_and_changed_vendor_rules(mcp_client) -> None:
     client, outputs_dir = mcp_client
 

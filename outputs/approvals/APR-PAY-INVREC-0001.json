@@ -1,0 +1,17 @@
+{
+  "approval_id": "APR-PAY-INVREC-0001",
+  "request_type": "payment",
+  "reference_id": "INVREC-0001",
+  "vendor_id": "V-1001",
+  "vendor_name": "Golden Spike Mills",
+  "amount_egp": 1491120.0,
+  "approver_role": "Finance - Accounts Payable Lead",
+  "expected_approver_name": "Mona Fathy",
+  "status": "approved",
+  "summary": "Invoice INVREC-0001 (Golden Spike Mills) passed three-way match for 1,491,120.00 EGP incl. VAT. Clean three-way match. Awaiting Finance approval.",
+  "flags": [],
+  "created_at": "2026-12-30T01:56:50+00:00",
+  "approver_name": "Mona Fathy",
+  "decided_at": "2026-12-30T01:57:19+00:00",
+  "decision_notes": "Post-eval Finance approval for INVREC-0001 deliverable."
+}

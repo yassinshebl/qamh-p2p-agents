@@ -24,7 +24,8 @@ class LLMClient:
         model: str | None = None,
         api_key: str | None = None,
         max_calls: int = MAX_EVAL_MODEL_CALLS,
-        retry_wait_seconds: float = 12.0,
+        retry_wait_seconds: float = 8.0,
+        max_retries: int = 3,
         chat_model: Any | None = None,
     ) -> None:
         settings = get_settings()
@@ -32,6 +33,7 @@ class LLMClient:
         self.api_key = (api_key if api_key is not None else settings.gemini_api_key).strip()
         self.max_calls = max_calls
         self.retry_wait_seconds = retry_wait_seconds
+        self.max_retries = max_retries
         self.call_count = 0
 
         if chat_model is not None:
@@ -98,18 +100,31 @@ class LLMClient:
         if metadata:
             config["metadata"] = dict(metadata)
 
-        self.call_count += 1
-        try:
-            return runnable.invoke(prompt, config=config) if config else runnable.invoke(prompt)
-        except Exception as exc:
-            if self._is_retryable_error(exc) and self.call_count < self.max_calls:
-                logger.warning(
-                    "Transient LLM error (%s). Waiting %.1fs before single retry.",
-                    type(exc).__name__,
-                    self.retry_wait_seconds,
+        attempt = 0
+        while True:
+            if self.call_count >= self.max_calls:
+                raise RuntimeError(
+                    f"Model call budget exceeded ({self.call_count}/{self.max_calls})."
                 )
-                if self.retry_wait_seconds > 0:
-                    time.sleep(self.retry_wait_seconds)
-                self.call_count += 1
+            self.call_count += 1
+            try:
                 return runnable.invoke(prompt, config=config) if config else runnable.invoke(prompt)
-            raise
+            except Exception as exc:
+                attempt += 1
+                if (
+                    self._is_retryable_error(exc)
+                    and attempt <= self.max_retries
+                    and self.call_count < self.max_calls
+                ):
+                    wait_s = self.retry_wait_seconds * (2 ** (attempt - 1))
+                    logger.warning(
+                        "Transient LLM error (%s). Retry %d/%d after %.1fs.",
+                        type(exc).__name__,
+                        attempt,
+                        self.max_retries,
+                        wait_s,
+                    )
+                    if wait_s > 0:
+                        time.sleep(wait_s)
+                    continue
+                raise

@@ -1,0 +1,19 @@
+{
+  "approval_id": "APR-PAY-INVREC-0007",
+  "request_type": "payment",
+  "reference_id": "INVREC-0007",
+  "vendor_id": "V-1012",
+  "vendor_name": "Fayoum Yeast Co.",
+  "amount_egp": 87187.2,
+  "approver_role": "Finance - Accounts Payable Lead",
+  "expected_approver_name": "Mona Fathy",
+  "status": "pending",
+  "summary": "Invoice INVREC-0007 (Fayoum Yeast Co.) passed three-way match for 87,187.20 EGP incl. VAT. Info flags: price_within_tolerance. Awaiting Finance approval.",
+  "flags": [
+    "price_within_tolerance"
+  ],
+  "created_at": "2026-12-30T01:57:07+00:00",
+  "approver_name": null,
+  "decided_at": null,
+  "decision_notes": ""
+}

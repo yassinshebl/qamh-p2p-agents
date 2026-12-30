@@ -1,0 +1,31 @@
+{
+  "po_id": "PO-DRAFT-PR-2611-03",
+  "pr_id": "PR-2611-03",
+  "vendor_id": "V-1009",
+  "vendor_name": "Aswan Crystal Sugar Trading",
+  "po_date": "2026-11-17",
+  "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+  "payment_terms_days": 30,
+  "currency": "EGP",
+  "lines": [
+    {
+      "line_no": 1,
+      "material": "sugar",
+      "description": "White refined sugar, 50 kg bags",
+      "quantity": 6.0,
+      "unit": "t",
+      "unit_price_egp": 29500.0,
+      "line_total_egp": 177000.0
+    }
+  ],
+  "subtotal_egp": 177000.0,
+  "vat_egp": 24780.0,
+  "total_egp": 201780.0,
+  "status": "auto_approved",
+  "outcome": "PO_AUTO_APPROVED",
+  "flags": [],
+  "summary": "Purchase order for 6 metric tons of white refined sugar from Aswan Crystal Sugar Trading totaling 177,000.00 EGP to support the December production plan for sweet buns.",
+  "approved_by": "auto-approved (below threshold)",
+  "decided_at": "2026-12-30T01:56:33+00:00",
+  "vendor_selection": null
+}

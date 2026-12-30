@@ -102,7 +102,7 @@ def test_research_suppliers_validates_citations_and_caches_per_material(tmp_path
                     CertificateEvidence(
                         name="Food-Contact DoC",
                         issued_date="2026-02-15",
-                        valid_until=None,
+                        valid_until="",
                         verified=True,
                         source_file="polynile_profile_2026-04.md",
                     )

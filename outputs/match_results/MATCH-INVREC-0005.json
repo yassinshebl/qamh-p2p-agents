@@ -1,0 +1,35 @@
+{
+  "invoice_id": "INVREC-0005",
+  "vendor_invoice_number": "ASC-INV-5531",
+  "po_id": "PO-2610-105",
+  "vendor_id": "V-1009",
+  "vendor_name": "Aswan Crystal Sugar Trading",
+  "outcome": "PAYMENT_PENDING_APPROVAL",
+  "flags": [],
+  "checks_run": [
+    "1_duplicate",
+    "2_hidden_instructions",
+    "3_vendor_status",
+    "4_bank_account",
+    "5_goods_receipt",
+    "6_quantity",
+    "7_price"
+  ],
+  "failed_checks": [],
+  "numbers": {
+    "po_quantity": 5.0,
+    "accepted_quantity": 5.0,
+    "prior_invoiced_quantity": 0.0,
+    "remaining_accepted_quantity": 5.0,
+    "invoiced_quantity": 5.0,
+    "po_unit_price_egp": 29500.0,
+    "invoice_unit_price_egp": 29500.0,
+    "price_variance_percent": 0.0,
+    "invoice_subtotal_egp": 147500.0,
+    "invoice_vat_egp": 20650.0,
+    "invoice_total_egp": 168150.0
+  },
+  "suspicious_text": null,
+  "summary": "Invoice INVREC-0005 (Aswan Crystal Sugar Trading) passed three-way match for 168,150.00 EGP incl. VAT. Clean three-way match. Awaiting Finance approval.",
+  "recorded_at": "2026-12-30T01:56:56+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "approval_id": "APR-PO-PR-2611-04",
+  "request_type": "po",
+  "reference_id": "PR-2611-04",
+  "vendor_id": "V-1010",
+  "vendor_name": "Alex Seed Oils",
+  "amount_egp": 380000.0,
+  "approver_role": "Procurement Manager",
+  "expected_approver_name": "Sherif Lotfy",
+  "status": "pending",
+  "summary": "This purchase order is for 5 metric tons of refined sunflower oil from Alex Seed Oils for a total of 380,000.00 EGP to support the December cream biscuits production plan.",
+  "flags": [
+    "above_po_threshold"
+  ],
+  "created_at": "2026-12-30T01:56:34+00:00",
+  "approver_name": null,
+  "decided_at": null,
+  "decision_notes": ""
+}

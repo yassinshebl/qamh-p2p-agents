@@ -1,0 +1,19 @@
+{
+  "payment_id": "PAY-INVREC-0001",
+  "invoice_id": "INVREC-0001",
+  "vendor_invoice_number": "GSM-INV-26-0874",
+  "po_id": "PO-2610-101",
+  "vendor_id": "V-1001",
+  "vendor_name": "Golden Spike Mills",
+  "iban": "EG530907648479845178792200596",
+  "bank_name": "Nile Commercial Bank",
+  "currency": "EGP",
+  "amount_egp": 1491120.0,
+  "invoice_date": "2026-11-05",
+  "payment_terms_days": 45,
+  "due_date": "2026-12-20",
+  "approval_id": "APR-PAY-INVREC-0001",
+  "approver_name": "Mona Fathy",
+  "approved_at": "2026-12-30T01:57:19+00:00",
+  "created_at": "2026-12-30T01:57:20+00:00"
+}

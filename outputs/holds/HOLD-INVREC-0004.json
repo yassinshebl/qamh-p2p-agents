@@ -1,0 +1,13 @@
+{
+  "hold_id": "HOLD-INVREC-0004",
+  "invoice_id": "INVREC-0004",
+  "po_id": "PO-2610-104",
+  "vendor_id": "V-1011",
+  "outcome": "HOLD_MISSING_RECEIPT",
+  "flags": [
+    "missing_receipt"
+  ],
+  "reason": "Invoice INVREC-0004 (Obour Carton Industries) held with HOLD_MISSING_RECEIPT. Flags: missing_receipt.",
+  "suspicious_text": null,
+  "created_at": "2026-12-30T01:56:55+00:00"
+}

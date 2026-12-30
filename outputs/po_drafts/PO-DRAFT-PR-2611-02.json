@@ -1,0 +1,57 @@
+{
+  "po_id": "PO-DRAFT-PR-2611-02",
+  "pr_id": "PR-2611-02",
+  "vendor_id": "V-1007",
+  "vendor_name": "PolyNile Packaging",
+  "po_date": "2026-11-17",
+  "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+  "payment_terms_days": 45,
+  "currency": "EGP",
+  "lines": [
+    {
+      "line_no": 1,
+      "material": "bopp_film",
+      "description": "BOPP film 20 micron, printed, Marie biscuit wrapper (repeat design)",
+      "quantity": 2.0,
+      "unit": "t",
+      "unit_price_egp": 121500.0,
+      "line_total_egp": 243000.0
+    }
+  ],
+  "subtotal_egp": 243000.0,
+  "vat_egp": 34020.0,
+  "total_egp": 277020.0,
+  "status": "auto_approved",
+  "outcome": "PO_AUTO_APPROVED",
+  "flags": [],
+  "summary": "Purchase order for 2 tons of printed BOPP film from PolyNile Packaging totaling 243,000.00 EGP to be used for December Marie biscuit wrappers.",
+  "approved_by": "auto-approved (below threshold)",
+  "decided_at": "2026-12-30T01:56:20+00:00",
+  "vendor_selection": {
+    "material": "bopp_film",
+    "pr_date": "2026-11-17",
+    "pr_quantity": 2.0,
+    "selected_vendor_id": "V-1007",
+    "selected_vendor_name": "PolyNile Packaging",
+    "selected_unit_price_egp": 121500.0,
+    "selection_reason": "Lowest agreed unit price (121500.00 EGP) among vendors passing all 4 Section 3 rules on 2026-11-17.",
+    "selected_source_files": [
+      "polynile_profile_2026-04.md",
+      "polynile_price-list_2026-10.md",
+      "vendor_master.csv",
+      "price_agreements.csv"
+    ],
+    "rejected_vendors": [
+      {
+        "vendor_id": "V-1008",
+        "vendor_name": "Sadat Flex Films",
+        "reasons": [
+          "Food-contact declaration dated 2023-06-10 is older than 2 years on PR date 2026-11-17."
+        ],
+        "source_files": [
+          "sadat-flex_compliance_2023-06.md"
+        ]
+      }
+    ]
+  }
+}

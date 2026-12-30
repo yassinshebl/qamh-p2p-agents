@@ -1,0 +1,31 @@
+{
+  "po_id": "PO-DRAFT-PR-2611-07",
+  "pr_id": "PR-2611-07",
+  "vendor_id": "V-1011",
+  "vendor_name": "Obour Carton Industries",
+  "po_date": "2026-11-19",
+  "delivery_address": "Qamh Foods factory, Industrial Zone A3, 10th of Ramadan City, Sharqia",
+  "payment_terms_days": 45,
+  "currency": "EGP",
+  "lines": [
+    {
+      "line_no": 1,
+      "material": "carton",
+      "description": "Outer carton, 12 packs, printed",
+      "quantity": 20000.0,
+      "unit": "pcs",
+      "unit_price_egp": 12.5,
+      "line_total_egp": 250000.0
+    }
+  ],
+  "subtotal_egp": 250000.0,
+  "vat_egp": 35000.0,
+  "total_egp": 285000.0,
+  "status": "auto_approved",
+  "outcome": "PO_AUTO_APPROVED",
+  "flags": [],
+  "summary": "Purchase order for 20,000 printed outer cartons from Obour Carton Industries amounting to a subtotal of 250,000.00 EGP to support December shipments.",
+  "approved_by": "auto-approved (below threshold)",
+  "decided_at": "2026-12-30T01:56:47+00:00",
+  "vendor_selection": null
+}

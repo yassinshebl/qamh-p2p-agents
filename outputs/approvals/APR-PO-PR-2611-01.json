@@ -1,0 +1,19 @@
+{
+  "approval_id": "APR-PO-PR-2611-01",
+  "request_type": "po",
+  "reference_id": "PR-2611-01",
+  "vendor_id": "V-1001",
+  "vendor_name": "Golden Spike Mills",
+  "amount_egp": 2616000.0,
+  "approver_role": "Procurement Manager",
+  "expected_approver_name": "Sherif Lotfy",
+  "status": "pending",
+  "summary": "Purchase order for 120 tonnes of wheat flour from Golden Spike Mills totaling 2,616,000.00 EGP to support the December production plan for biscuit line 2 and bread line 1.",
+  "flags": [
+    "above_po_threshold"
+  ],
+  "created_at": "2026-12-30T01:56:15+00:00",
+  "approver_name": null,
+  "decided_at": null,
+  "decision_notes": ""
+}
