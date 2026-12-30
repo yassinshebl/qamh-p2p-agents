@@ -149,3 +149,28 @@ def test_mcp_price_agreement_respects_valid_date_and_payment_requires_approval(t
         assert saved_path.is_file()
         saved_json = json.loads(saved_path.read_text(encoding="utf-8"))
         assert saved_json["approval_id"] == approval_id
+
+
+def test_path_traversal_ids_rejected(tmp_path: Path) -> None:
+    """Important #3: IDs containing slashes or parent traversal must be rejected."""
+    from p2p.approvals import create_pending_approval, load_approval
+    from p2p.research import research_suppliers_for_material
+
+    with pytest.raises(ValueError, match="Unsafe"):
+        load_approval("../outside", outputs_dir=tmp_path)
+
+    with pytest.raises(ValueError, match="Unsafe"):
+        create_pending_approval(
+            request_type="payment",
+            reference_id="../evil",
+            vendor_id="V-1001",
+            vendor_name="Test",
+            amount_egp=100.0,
+            approver_role="Finance",
+            expected_approver_name="Mona Fathy",
+            summary="test",
+            outputs_dir=tmp_path,
+        )
+
+    with pytest.raises(ValueError, match="Unsafe"):
+        research_suppliers_for_material("../etc", cache_dir=tmp_path)

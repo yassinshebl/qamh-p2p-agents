@@ -9,6 +9,7 @@ from typing import Any
 
 from p2p.config import get_settings
 from p2p.schemas import ApprovalRecord, ApprovalRequestType, DecisionType, OutcomeCode
+from p2p.validators import validate_safe_id
 
 
 def _utc_now_iso() -> str:
@@ -24,8 +25,9 @@ def _approvals_dir(outputs_dir: Path | None = None) -> Path:
 
 def make_approval_id(request_type: ApprovalRequestType, reference_id: str) -> str:
     """Build a deterministic, collision-free approval ID for a PO or payment."""
+    safe_ref = validate_safe_id(reference_id, "reference_id")
     prefix = "PO" if request_type == "po" else "PAY"
-    return f"APR-{prefix}-{reference_id}"
+    return f"APR-{prefix}-{safe_ref}"
 
 
 def create_pending_approval(
@@ -69,7 +71,8 @@ def load_approval(
     """Load a saved approval record by ID, or return None if missing."""
     if not approval_id or not approval_id.strip():
         return None
-    path = _approvals_dir(outputs_dir) / f"{approval_id.strip()}.json"
+    safe_id = validate_safe_id(approval_id, "approval_id")
+    path = _approvals_dir(outputs_dir) / f"{safe_id}.json"
     if not path.is_file():
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -117,7 +120,8 @@ def update_po_draft_status(
 ) -> dict[str, Any] | None:
     """Update a saved PO draft JSON after a human approval or rejection decision."""
     base = Path(outputs_dir) if outputs_dir is not None else get_settings().outputs_dir
-    po_path = base / "po_drafts" / f"PO-DRAFT-{pr_id}.json"
+    safe_pr_id = validate_safe_id(pr_id, "pr_id")
+    po_path = base / "po_drafts" / f"PO-DRAFT-{safe_pr_id}.json"
     if not po_path.is_file():
         return None
     data = json.loads(po_path.read_text(encoding="utf-8"))

@@ -157,7 +157,7 @@ Run the full 18-case evaluation from one command:
 .venv/bin/python -m eval.run_eval
 ```
 
-Run the automated test suite (35 tests covering validators, guardrails, Chroma research, live MCP stdio + allow-list enforcement, all 3 specialist agents, HITL interrupt/resume, and FastAPI endpoints):
+Run the automated test suite (37 tests covering validators, guardrails, Chroma research, live MCP stdio + allow-list enforcement, all 3 specialist agents, HITL interrupt/resume, and FastAPI endpoints):
 
 ```bash
 # Windows PowerShell:

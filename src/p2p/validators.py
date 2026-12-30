@@ -6,6 +6,15 @@ import re
 
 # Arabic-Indic (U+0660-U+0669) and Extended Arabic-Indic (U+06F0-U+06F9) digits
 _DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+_SAFE_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+
+
+def validate_safe_id(value: str, label: str = "identifier") -> str:
+    """Validate that an ID used in file paths contains no path separators or traversal."""
+    cleaned = (value or "").strip()
+    if not cleaned or ".." in cleaned or not _SAFE_ID_PATTERN.fullmatch(cleaned):
+        raise ValueError(f"Unsafe {label}: '{value}'.")
+    return cleaned
 
 
 def to_western_digits(value: str) -> str:

@@ -332,7 +332,12 @@ class P2POrchestrator:
             return "__end__"
 
         def vendor_selection_node(state: P2PState) -> dict[str, Any]:
-            return run_vendor_selection(dict(state), mcp_client)
+            before = int(state.get("model_calls", 0))
+            out = run_vendor_selection(dict(state), mcp_client)
+            sub_calls = max(0, int(out.get("model_calls", before)) - before)
+            if llm_client is not None and sub_calls > 0:
+                llm_client.call_count += sub_calls
+            return out
 
         def po_drafting_node(state: P2PState) -> dict[str, Any]:
             return run_po_drafting(dict(state), mcp_client, llm_client=llm_client)

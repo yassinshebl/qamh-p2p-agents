@@ -217,7 +217,7 @@ def run_vendor_selection(
         {"material": material, "case_id": case_id},
         audit_log=audit_log,
     )
-    sub_model_calls = mcp_client.consume_subprocess_model_calls()
+    sub_model_calls = int(research_resp.get("model_calls_used", 0) or 0)
     requirements = research_resp.get("requirements") or {}
     dossiers_by_vid = {
         item["vendor_id"]: item for item in research_resp.get("suppliers", [])
@@ -251,9 +251,14 @@ def run_vendor_selection(
         if not agreement.get("found"):
             reasons.append(f"No valid price agreement for {material} on {pr_date_str}.")
 
-        # Rule 3 & Rule 4: Sprint 3 supplier document compliance and minimum order.
+        # Rule 3 & Rule 4: Sprint 3 supplier document compliance and minimum order (fail closed if missing).
         dossier = dossiers_by_vid.get(vid)
-        if dossier is not None:
+        if dossier is None:
+            reasons.append(
+                f"Missing verified Sprint 3 supplier research dossier for {vid}; "
+                "cannot confirm Section 3 compliance."
+            )
+        else:
             for disq in dossier.get("audit_disqualifiers", []):
                 if not _is_disqualifying_audit_finding(disq):
                     continue

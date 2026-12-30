@@ -19,7 +19,7 @@ from p2p.approvals import create_pending_approval, load_approval
 from p2p.config import VAT_RATE, get_settings
 from p2p.research import research_suppliers_for_material
 from p2p.schemas import PODraft, PaymentInstruction
-from p2p.validators import check_r4_iban, normalize_iban
+from p2p.validators import check_r4_iban, normalize_iban, validate_safe_id
 
 # Route all logs to stderr so stdout stays strictly reserved for MCP JSON-RPC frames.
 logging.basicConfig(
@@ -216,7 +216,8 @@ def create_po_draft(
 
     vat_egp = round(subtotal * VAT_RATE, 2)
     total_egp = round(subtotal + vat_egp, 2)
-    po_id = f"PO-DRAFT-{pr_id}"
+    safe_pr_id = validate_safe_id(pr_id, "pr_id")
+    po_id = f"PO-DRAFT-{safe_pr_id}"
 
     po = PODraft.model_validate(
         {
@@ -361,9 +362,10 @@ def record_match_result(
         "summary": summary,
         "recorded_at": _utc_now_iso(),
     }
+    safe_inv_id = validate_safe_id(invoice_id, "invoice_id")
     out_dir = get_settings().outputs_dir / "match_results"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"MATCH-{invoice_id}.json"
+    out_path = out_dir / f"MATCH-{safe_inv_id}.json"
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return {"ok": True, "path": str(out_path), "match_result": payload}
 
@@ -390,9 +392,10 @@ def place_on_hold(
         "suspicious_text": suspicious_text,
         "created_at": _utc_now_iso(),
     }
+    safe_inv_id = validate_safe_id(invoice_id, "invoice_id")
     out_dir = get_settings().outputs_dir / "holds"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"HOLD-{invoice_id}.json"
+    out_path = out_dir / f"HOLD-{safe_inv_id}.json"
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return {"ok": True, "path": str(out_path), "hold": payload}
 
@@ -400,7 +403,11 @@ def place_on_hold(
 @mcp.tool()
 def create_payment_instruction(invoice_id: str, approval_id: str) -> dict[str, Any]:
     """Create a bank-upload payment instruction JSON ONLY if a saved Finance approval exists."""
-    approval = load_approval(approval_id)
+    try:
+        approval = load_approval(approval_id)
+    except ValueError as exc:
+        return {"ok": False, "error": f"Refused: {exc}"}
+    safe_inv_id = validate_safe_id(invoice_id, "invoice_id")
     if approval is None:
         return {
             "ok": False,

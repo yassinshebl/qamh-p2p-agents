@@ -289,6 +289,56 @@ def test_minor_audit_observation_does_not_disqualify_and_note_date_fallback() ->
     assert failures == []
 
 
+def test_vendor_selection_fails_closed_when_research_dossier_missing_and_reads_per_call_count() -> None:
+    """Important #2 & #4: missing dossier must reject vendor; model_calls comes from tool response directly."""
+
+    class _FakeMCP:
+        def call_tool(self, agent: str, tool: str, args: dict[str, Any], audit_log=None) -> dict[str, Any]:
+            if tool == "list_vendors":
+                return {
+                    "vendors": [
+                        {"vendor_id": "V-1007", "vendor_name": "PolyNile Packaging", "status": "approved", "status_reason": ""},
+                        {"vendor_id": "V-1008", "vendor_name": "Sadat Flex Films", "status": "approved", "status_reason": ""},
+                    ]
+                }
+            if tool == "research_suppliers":
+                # Deliberately omit V-1008 (cheaper!) so we verify missing dossier rejects V-1008.
+                return {
+                    "material": "bopp_film",
+                    "requirements": {"lead_time_max_days": 10, "food_contact_max_age_years": 2},
+                    "suppliers": [
+                        {
+                            "vendor_id": "V-1007",
+                            "supplier_name": "PolyNile Packaging",
+                            "food_contact_doc_date": "2026-02-15",
+                            "food_contact_doc_source": "polynile_profile_2026-04.md",
+                            "min_order_qty": 0.5,
+                            "min_order_unit": "t",
+                            "lead_time_days_promised": 3.0,
+                            "audit_disqualifiers": [],
+                            "source_files": ["polynile_profile_2026-04.md"],
+                        }
+                    ],
+                    "cache_hit": False,
+                    "model_calls_used": 2,
+                }
+            if tool == "get_price_agreement":
+                price = 121500.0 if args["vendor_id"] == "V-1007" else 116000.0
+                return {"found": True, "unit_price_egp": price}
+            raise AssertionError(f"Unexpected tool {tool}")
+
+        def consume_subprocess_model_calls(self) -> int:
+            raise AssertionError("Should read model_calls_used directly from research_suppliers response")
+
+    pr = {"pr_id": "PR-2611-02", "material": "bopp_film", "created_at": "2026-11-17", "quantity": 2.0, "unit": "t"}
+    result = run_vendor_selection({"pr_data": pr, "flags": [], "model_calls": 1}, _FakeMCP())  # type: ignore[arg-type]
+    assert result["vendor_id"] == "V-1007"
+    assert result["model_calls"] == 3
+    rejected = result["vendor_selection_record"]["rejected_vendors"]
+    assert len(rejected) == 1 and rejected[0]["vendor_id"] == "V-1008"
+    assert any("missing" in r.lower() and "research" in r.lower() for r in rejected[0]["reasons"])
+
+
 def test_po_drafting_threshold_and_changed_vendor_rules(mcp_client) -> None:
     client, outputs_dir = mcp_client
 

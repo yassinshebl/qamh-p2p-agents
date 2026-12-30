@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from p2p.config import get_settings
 from p2p.llm import LLMClient
+from p2p.validators import validate_safe_id
 
 COLLECTION_NAME = "supplier_docs"
 
@@ -576,14 +577,15 @@ def research_suppliers_for_material(
     cache_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Run (or return cached) supplier research for one material using Chroma + Gemini."""
+    safe_material = validate_safe_id(material, "material").lower()
     settings = get_settings()
     resolved_docs = Path(docs_dir or (settings.data_dir / "supplier_docs"))
     resolved_request = Path(request_path or (settings.data_dir / "research_request.md"))
     resolved_chroma = Path(persist_dir or settings.chroma_dir)
     resolved_cache_dir = Path(cache_dir or (settings.cache_dir / "research"))
 
-    cache_key = (str(resolved_cache_dir.resolve()), material)
-    cache_file = resolved_cache_dir / f"{material}.json"
+    cache_key = (str(resolved_cache_dir.resolve()), safe_material)
+    cache_file = resolved_cache_dir / f"{safe_material}.json"
 
     if use_cache:
         if cache_key in _MEMORY_CACHE:
